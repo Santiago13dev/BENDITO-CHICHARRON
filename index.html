@@ -1,0 +1,428 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BENDITO CHICHARRÓN | El Crunch del Alma</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800;900&family=Space+Grotesk:wght@500;700&family=Work+Sans:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#c7c4c4",
+                    "secondary-container": "#a02f01",
+                    "surface-dim": "#131313",
+                    "on-primary-container": "#6b4c00",
+                    "inverse-surface": "#e5e2e1",
+                    "secondary": "#ffb59e",
+                    "on-background": "#e5e2e1",
+                    "on-surface-variant": "#d5c4ab",
+                    "inverse-primary": "#7c5800",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "on-tertiary": "#313030",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "tertiary": "#e3e0df",
+                    "on-secondary-container": "#ffbeab",
+                    "on-secondary-fixed": "#3a0b00",
+                    "background": "#131313",
+                    "on-surface": "#e5e2e1",
+                    "surface-bright": "#3a3939",
+                    "on-primary-fixed-variant": "#5e4200",
+                    "primary-container": "#ffb800",
+                    "on-primary-fixed": "#271900",
+                    "surface": "#131313",
+                    "surface-container-lowest": "#0e0e0e",
+                    "outline": "#9e8f78",
+                    "on-primary": "#412d00",
+                    "surface-tint": "#ffba20",
+                    "on-secondary-fixed-variant": "#842500",
+                    "on-secondary": "#5e1700",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "on-tertiary-container": "#525151",
+                    "surface-variant": "#353534",
+                    "tertiary-fixed": "#e5e2e1",
+                    "inverse-on-surface": "#313030",
+                    "surface-container-low": "#1c1b1b",
+                    "on-error-container": "#ffdad6",
+                    "primary": "#ffdca1",
+                    "primary-fixed-dim": "#ffba20",
+                    "surface-container-highest": "#353534",
+                    "primary-fixed": "#ffdea8",
+                    "on-error": "#690005",
+                    "secondary-fixed": "#ffdbd0",
+                    "secondary-fixed-dim": "#ffb59e",
+                    "outline-variant": "#514532",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-container": "#201f1f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "80px",
+                    "lg": "48px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Space Grotesk"],
+                    "headline-xl-mobile": ["Epilogue"],
+                    "label-bold": ["Space Grotesk"],
+                    "headline-xl": ["Epilogue"],
+                    "display-lg": ["Epilogue"],
+                    "body-lg": ["Work Sans"],
+                    "display-lg-mobile": ["Epilogue"],
+                    "headline-md": ["Epilogue"],
+                    "body-md": ["Work Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "38px", "fontWeight": "700"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "fontWeight": "700"}],
+                    "display-lg": ["72px", {"lineHeight": "76px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            -webkit-font-smoothing: antialiased;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 184, 0, 0.3);
+        }
+        .crunch-card {
+            border: 1px solid rgba(255, 184, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .crunch-card:hover {
+            border-color: rgba(255, 184, 0, 0.4);
+            transform: translateY(-8px);
+        }
+        .texture-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .insta-grid-item {
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            position: relative;
+        }
+        .insta-grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .insta-grid-item:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<div class="texture-overlay fixed inset-0 z-[100]"></div>
+<!-- TopNavBar -->
+<header class="bg-background/90 backdrop-blur-md font-label-bold text-label-bold uppercase tracking-widest text-primary docked full-width top-0 sticky z-50 border-b border-outline-variant/30 flat no shadows">
+<div class="flex justify-between items-center px-md md:px-xl py-base w-full max-w-container-max mx-auto">
+<div class="font-display-lg-mobile text-headline-md font-black text-primary tracking-tighter">
+            BENDITO CHICHARRÓN
+        </div>
+<nav class="hidden md:flex gap-lg">
+<a class="text-primary border-b-2 border-primary pb-1 hover:scale-105 transition-transform duration-200" href="#">Nuestra Historia</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:scale-105 transition-transform duration-200" href="#">Menú</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:scale-105 transition-transform duration-200" href="#">Eventos</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:scale-105 transition-transform duration-200" href="#">Sedes</a>
+</nav>
+<button class="bg-primary-container text-on-primary font-label-bold px-md py-base rounded-lg hover:scale-105 transition-transform duration-200 active:scale-95 duration-150">
+            Pide Online
+        </button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Close-up of crispy golden chicharrón" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv6PZIDh0A9QIF8tX1rksL-HNW-pLfBxL85NrYHdP0wMJzXajWa_FGfJy_ySxj3vEYI2R-LgLb6cFH2iQE1AspfhTzHjF5PPg-zcu3zUdUaWcZTdTIEfWloy6CqX9d6HE7DO8ziwNW_dXn4CPuJRcvqE-XzfsAbjR60ZCfiU5Yvj83ybmWhfQeO2lFoTggijh6BYU5-bdqG6kQ7C0TmuCL0mB92GktSuZIxG4m7K2PyIo4NzMkJR21iyqTvUhR633rfRGSy5h9nuc">
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-md md:px-xl w-full">
+<div class="max-w-2xl">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg font-black text-primary-fixed uppercase tracking-tighter leading-none mb-md text-glow">
+                    El Crunch que se siente en el alma
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg max-w-lg italic">
+                    Chicharrón artesanal 100% colombiano, dorado a la perfección. Ahora en Sibaté, el epicentro del sabor.
+                </p>
+<div class="flex flex-col sm:flex-row gap-md">
+<button class="bg-primary-container text-on-primary font-label-bold text-label-bold uppercase tracking-widest px-xl py-md rounded-lg hover:scale-105 transition-all shadow-xl shadow-primary/10">
+                        Pide el Tuyo Ahora
+                    </button>
+<button class="border-2 border-secondary-container text-on-background font-label-bold text-label-bold uppercase tracking-widest px-xl py-md rounded-lg hover:bg-secondary-container/10 transition-all">
+                        Ver Menú
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Events Section -->
+<section class="py-xl bg-surface-container overflow-hidden relative">
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary via-transparent to-transparent"></div>
+<div class="max-w-container-max mx-auto px-md md:px-xl relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<div class="order-2 lg:order-1">
+<div class="inline-block px-sm py-xs bg-primary-container text-on-primary text-label-sm font-bold uppercase rounded-full mb-md">Música en Vivo &amp; Parranda</div>
+<h2 class="font-display-lg-mobile text-headline-xl md:text-display-lg-mobile text-primary uppercase font-black leading-tight mb-md">
+                        ¡Vive la Parranda Bendita!
+                    </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">
+                        En Bendito Chicharrón no solo pecamos con el sabor, también con el ritmo. Disfruta de un ambiente auténtico de pueblo, con la calidez de nuestra gente y la mejor parranda local cada fin de semana.
+                    </p>
+<ul class="space-y-sm mb-lg">
+<li class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-primary" data-weight="fill">mic</span>
+<span class="font-label-bold">Música en vivo (Viernes y Sábados)</span>
+</li>
+<li class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-primary" data-weight="fill">celebration</span>
+<span class="font-label-bold">Parranda y Ambiente Familiar</span>
+</li>
+<li class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-primary" data-weight="fill">confirmation_number</span>
+<span class="font-label-bold">Eventos Especiales cada Domingo</span>
+</li>
+</ul>
+<button class="bg-primary-container text-on-primary font-label-bold text-label-bold uppercase tracking-widest px-xl py-md rounded-lg hover:scale-105 transition-all shadow-lg shadow-primary/20">
+                        Reserva tu Mesa
+                    </button>
+</div>
+<div class="order-1 lg:order-2 grid grid-cols-12 gap-md h-[500px]">
+<div class="col-span-8 rounded-2xl overflow-hidden border border-outline-variant/30 relative">
+<img alt="Atmospheric rustic restaurant interior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOe4a5yNCagPKJrnem5jnRBP5UwtlLP3OF7H-y9FMWpA0qQtUvC7aR0hV6HnPzu1DEM8njxswVScAXX_2jKcdDKjbrc9vRP6JIOipLYvthF2WgKl3nDjupdTD5CXGRZVt59wB8sPuflFQZqiCWhVDFTtiKnbQ0BklL9tFkmv4j10aoGD64aONMzWoAf5ZR7UyMpq0H9iYA4reb0ih6Y1dzxmT7r3LL_j0V1w7_kKDzUu-9opFou7pdKqVSHaLoLE3kulAPkjdHLa8">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<p class="text-white font-label-bold text-label-sm uppercase tracking-wider">Nuestro Templo en Sibaté</p>
+</div>
+</div>
+<div class="col-span-4 flex flex-col gap-md">
+<div class="flex-grow rounded-2xl overflow-hidden border border-outline-variant/30">
+<img alt="Festive toast detail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcqiLHZwtVzSLNwp63FqwtoLm4gMO5jz96CmaMxTDXzxOWdPwZrV66Uj0h0MEUslfpLzvcceCxNZHH-GcQtdpPLwIWZzqOweElvQAwoM8ceZe9Fh-kz6qGaa1kfMpE9OCZxoS-3ooNOExyFguFjTSniH47fsZFhbmQjhXgVkDQYim1uIn56COAOSNI99LP4OQ8fF2wgzXtrdYGNSBqDO3Lps97g-BuyLK4KlQ2kvbonRBRkl_MuFExzAjxTV-Ow50iaMTsKrMz_nk">
+</div>
+<div class="h-1/3 bg-primary/10 rounded-2xl border border-primary/20 flex items-center justify-center p-md text-center">
+<p class="text-primary font-headline-md leading-tight">Tradición &amp; Sabor</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Preview -->
+<section class="py-xl bg-surface">
+<div class="max-w-container-max mx-auto px-md md:px-xl">
+<div class="flex flex-col md:flex-row justify-between items-end mb-lg gap-md">
+<h2 class="font-headline-xl text-headline-xl text-primary uppercase tracking-tighter">
+                    Los Favoritos del Cielo
+                </h2>
+<span class="text-secondary font-label-bold uppercase tracking-widest border-b border-secondary pb-1 cursor-pointer">Ver todos los pecados</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Bendito Especial -->
+<div class="crunch-card bg-surface-container-low rounded-xl overflow-hidden flex flex-col h-full">
+<div class="relative h-64">
+<img alt="Bendito Especial" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhnHuwM9i9pjYykjNap5Y_j11W0ZIM5Pbwg5aUtgz4a1rqZ4VQabjf-sL-P8QEIctZpmTL-JvOEqG64bq7XX7w2sAcwWrUUDJmfC7QzbF5jZBVwR-eA1nSakrDJavfxuazLuITyN6QHT11RER9O7HoYrpyS_QRSS5juo1_m72hkTb8B6S5QC19MnzBMnzi-Hvs-Imu4E47Ez0ste3tRnrUnLL-3Y36Us6JgB1WOT1aYdCZS8mAVNJ4_fbgw2inpiaIDX3dSiR32h0">
+<div class="absolute top-md right-md bg-primary-container text-on-primary font-label-bold px-sm py-xs rounded-lg">
+                            $28.900
+                        </div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md text-primary mb-xs">Bendito Especial</h3>
+<p class="text-on-surface-variant font-body-md flex-grow">Chicharrón carnudo, arepa de choclo, aguacate y ají casero.</p>
+</div>
+</div>
+<!-- Trilogía de Crujientes -->
+<div class="crunch-card bg-surface-container-low rounded-xl overflow-hidden flex flex-col h-full">
+<div class="relative h-64">
+<img alt="Trilogía de Crujientes" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtbbJK2Q9yc_3axF7JbNcCi0dT403NPsYEvQ7S0zRglyx-6fs_S8MUmfsSQVAFw5___Um3s3XKGVxdvxWaFvI1RLphsH5kH6N6dLP4euf2tJn1UvxqGRW1v8D-El0ESX762oIcJzeWcMMaAzXPAHR-1ImFK31F_9v1hjALG2LijzRTkf6Q253AGQgOn6senAFQSQ_CrUPcIFQst7GLER1BjnWjJULo3DU1UloQlr7TZnERo-kIWmON_feKRCyWgd8N4YNscUSLpD8">
+<div class="absolute top-md right-md bg-primary-container text-on-primary font-label-bold px-sm py-xs rounded-lg">
+                            $34.500
+                        </div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md text-primary mb-xs">Trilogía de Crujientes</h3>
+<p class="text-on-surface-variant font-body-md flex-grow">Tres cortes diferentes de pura crocancia y jugosidad suprema.</p>
+</div>
+</div>
+<!-- Picada Bendita -->
+<div class="crunch-card bg-surface-container-low rounded-xl overflow-hidden flex flex-col h-full">
+<div class="relative h-64">
+<img alt="Picada Bendita" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxRvviIZoZJk-cottxHbJ1iZMEtCm2fxsXRzi_ZlGnjva2kB6op05Pv_ewGhqDp4pGjbHWdLO_J_XHd8gTt3V4XA9vQ7VBb9Hu7UTlozo2hKH4gtV6jZwLCgw96KtC99UonW0YxEhIDYJsRSVa3hoTuMXankuCcpx-18tZIy8_6I8bMoiQ878lzZA7sGkJwK1AEmhelCLm1DlDFhfcz5c6K3n4bzRbvbNDSDW2-fVJkAVqMgWt9Y6dr8kIGC3mWT19P5R0LDTVJcw">
+<div class="absolute top-md right-md bg-primary-container text-on-primary font-label-bold px-sm py-xs rounded-lg">
+                            $52.000
+                        </div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md text-primary mb-xs">Picada Bendita</h3>
+<p class="text-on-surface-variant font-body-md flex-grow">La gloria para compartir entre pecadores hambrientos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Wall (Instagram Style) -->
+<section class="py-xl bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-md md:px-xl text-center mb-xl">
+<h2 class="font-headline-xl text-headline-xl text-primary-fixed uppercase tracking-tighter mb-xs">
+                Comunidad Bendita
+            </h2>
+<p class="text-on-surface-variant font-body-lg">Únete a nuestra familia en Instagram <span class="text-primary font-bold">@benditochicharron1</span></p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-xs px-xs">
+<div class="insta-grid-item">
+<img alt="Crispy chicharron close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpZeOLu2uvV2AI-zH6dXGBt-JGjgGcRYexeDp83tViGtsAF6hq4D6edhzMbV9EXO7WYzg5AsaOY7YLlJ1N0Pxc5AtFSukc4S5B-8PzkZDDTQBMnkNEFAXz4PpyJTaIYgaYunwiihKPPQM0rP2kSf_J9hPvuNJ-RMq6XrDYH7lTejym6FsxmlnO_6HwXg8_lPblmSu3bFR0cfyDjph8iRXi3xMzbFsfADX-Wm3_TwFEPGmOJIdn-95Q9fen0WljRzOtpXuLpi9Z_Js">
+<div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="flex gap-md text-white font-label-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">favorite</span> 1.2k</span>
+</div>
+</div>
+</div>
+<div class="insta-grid-item">
+<img alt="Happy family eating" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAscMQByUNhBRddFscd71Hyv7qW5whMIHambS7-IsbUY1v9MEQUjMJWWsfUmBD7442JE_RASCFw1be0q-06xTgS7z8wRq9e6sT-M-eJ_K1aCYsUpHoCN2xoOV3b8yYfrTDfixF0SvkFuqu6fPFtvp5y_totONwS7_Xlqkv4a204yukgV_YE74OJIHjtsnDbDGhxaGBKcSdElRnP87BbpDtWLBqSBXqpyIdV-NSdhExpe_hIylDOWehonCr4nmkDxLurb0C6ac8Ym3s">
+<div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="flex gap-md text-white font-label-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">favorite</span> 842</span>
+</div>
+</div>
+</div>
+<div class="insta-grid-item">
+<img alt="Plate presentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9hOu5leh8y1z49HvP5HZJ6u2AJwe1MvXpOeLSUo5SujSIoxLyuEDFfj_TqwMOoWB-2-_Ib3Z3PTLNsNXTkF4dZlA_tQskgGLmFTH9GNrSrBKw1sJWT-_fgTV2FYPdLHEa-sZrJkI4SedjkUX4jEYjHzfHIYCbXZxCoMesjC9HschSsQC7Ve9qowfHaMBG8IZ6EWHKGwvcofo89G6WHmdkbw7Enf8ZWi59brpTeinV31QCMfZiRdvzboZC4LlCX8r1Fa15NJuTDS8">
+<div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="flex gap-md text-white font-label-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">favorite</span> 2.1k</span>
+</div>
+</div>
+</div>
+<div class="insta-grid-item">
+<img alt="Restaurant outdoor vibe" src="https://lh3.googleusercontent.com/aida/ADBb0uih_pdY1u1lHrMXzRXRP4jG7ENGGMYqzaJugzT4TliR0eyfm30Gt40lJ0bmoUyJAWTrAnGUQqSQr_M2wfFzs_P1gykVloGl5Zn186mc679Q7wnTzBQHcH4P-yy1SLg2i862gesFtkufotN1ma7kz699LbB9rF8b4g4LwvvIZr_sZMVsm-wVIbdjb-9fPj7Bpi0HgwtdE2wVUljBdPj-83I0WKAKE8mMrURpFpU03VqDRWaU0api_wzIelY">
+<div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="flex gap-md text-white font-label-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">favorite</span> 567</span>
+</div>
+</div>
+</div>
+<div class="insta-grid-item">
+<img alt="Traditional drink" src="https://lh3.googleusercontent.com/aida/ADBb0ugGT7QEZl21fTjX41AQPugQ4yEUTgckRdZr6seX-pRvOUX4yljsQDqJsU-rB_JOU4YtjUqiTX8LcXyoYSlc2CMzghkRLsXOK8wqFfh37L95LaQjsxvucN5IFDJ3yrDO4tkfA8yc6DSbrNqRFHU5V5rHaw2oZ8T_-vsRXk5u-D4aqzKg2e0uunMekvQmFTPwqf1_B8FFO1OdmLvU7-QM5oK8639H81Ab_0ts-fqSkLHPmO1mHhbunLUqKc8">
+<div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="flex gap-md text-white font-label-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">favorite</span> 931</span>
+</div>
+</div>
+</div>
+<div class="insta-grid-item">
+<img alt="Chef at work" src="https://lh3.googleusercontent.com/aida/ADBb0uiD3nOGYnoMXvlIcsMMuglcW2hC0THTyMzDKv4D5Y7Z3uAiIjtVvGMOuoLFqtaK8ZukGw2FiC6tNfFdiYM-wOrSMo0g2JGacXIiye1VYKoNkdLN9xcdYz6NKaKcW2NP5VWFOl_vfXfULmD0HI53gMQ6kBGcdIkpMZarNYfjj-uH7H-TtlG1kcrUJNs5CwIZHF56Ss3665YVZozM0KJ-P0Uh89VyTHLeYjo-7UPZHHlUcPb-VurxGiBFhg">
+<div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
+<div class="flex gap-md text-white font-label-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">favorite</span> 1.5k</span>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center mt-lg">
+<button class="bg-primary-container text-on-primary font-label-bold text-label-bold uppercase tracking-widest px-xl py-md rounded-lg hover:scale-105 transition-all">
+                Síguenos en Instagram
+            </button>
+</div>
+</section>
+<!-- Location Section -->
+<section class="py-xl relative">
+<div class="max-w-container-max mx-auto px-md md:px-xl">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<div>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-primary uppercase font-black leading-none mb-md">
+                        Ven a Pecar con Nosotros
+                    </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">
+                        Nuestro templo principal en Sibaté te espera. El humo, el aroma y la textura te guiarán hasta la puerta.
+                    </p>
+<div class="space-y-md">
+<div class="p-md bg-surface-container-high rounded-xl border-l-4 border-primary">
+<div class="flex justify-between items-start">
+<div>
+<h5 class="font-label-bold text-primary mb-xs uppercase">SEDE SIBATÉ (Principal)</h5>
+<p class="text-on-surface">Vía Sibaté Fusagasugá, Sibaté, Cundinamarca</p>
+<p class="text-on-surface-variant text-label-sm">Dom - Jue: 12pm - 9pm | Vie - Sáb: 12pm - 11pm</p>
+</div>
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+</div>
+</div>
+</div>
+<div class="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl shadow-black/50 border border-outline-variant/20">
+<img alt="Sibaté Location" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJpveE_td-n7zJNpmSACn2w-osWK-oAUD-HH_uWSxf_MvVjsfVsq5Q1r5abOeRl_0F1x1_oOFz2aW5dUwiZejScnwHnlWT8Iof3j0nb6s-tVsT2KG7wBnvKECFp6Wx6fbUyF7G9Obd_sHQwsdPE8DPzqU1tyxH9oV2ASgULv3AfAZRGMQSTiY54jhtPZ0_rXnThsE66LWRIbM3EDMsgYL84VDaqsQsanSXEDHWm73FyrBqZ18z6fNfONMxiGvmRLss8KDlxjAknAA">
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-dim font-body-md text-body-md text-primary dark:text-primary-fixed full-width mt-xl border-t border-outline-variant/20 flat no shadows">
+<div class="flex flex-col md:flex-row justify-between items-center gap-md px-md md:px-xl py-lg max-w-container-max mx-auto">
+<div class="text-center md:text-left">
+<div class="font-headline-md text-headline-md text-secondary">
+                BENDITO CHICHARRÓN
+            </div>
+<p class="text-label-sm text-on-surface-variant mt-xs">Vía Sibaté Fusagasugá, Sibaté, Cundinamarca</p>
+</div>
+<div class="flex gap-md">
+<a class="text-on-tertiary-container hover:text-secondary-container transition-colors" href="#">Instagram</a>
+<a class="text-on-tertiary-container hover:text-secondary-container transition-colors" href="#">Facebook</a>
+<a class="text-on-tertiary-container hover:text-secondary-container transition-colors" href="#">WhatsApp</a>
+<a class="text-on-tertiary-container hover:text-secondary-container transition-colors" href="#">Privacidad</a>
+</div>
+<p class="text-on-surface-variant opacity-70 text-center md:text-right">
+            © 2024 Bendito Chicharrón. Hecho con orgullo en Sibaté, Colombia.
+        </p>
+</div>
+</footer>
+<script>
+    // Micro-interaction for smooth scrolling and header transparency
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('shadow-lg', 'bg-background');
+            header.classList.remove('no', 'shadows', 'bg-background/90');
+        } else {
+            header.classList.remove('shadow-lg', 'bg-background');
+            header.classList.add('no', 'shadows', 'bg-background/90');
+        }
+    });
+
+    // Simple parallax effect for hero image
+    window.addEventListener('scroll', () => {
+        const heroImg = document.querySelector('section img');
+        const scroll = window.pageYOffset;
+        if (heroImg) {
+            heroImg.style.transform = `translateY(${scroll * 0.4}px)`;
+        }
+    });
+</script>
+</body></html>
